@@ -1,0 +1,74 @@
+[
+    {
+        "Name": "Isaac",
+        "Item": "D6",
+        "Inventory": [],
+        "MAX_HP": 100,
+        "CURRENT_HP": 100,
+        "ATK": 3.5,
+        "DMG_Mult": 1.0,
+        "Luck": 0,
+        "Deal_chance": 0,
+        "Respawn": 0
+    },
+    {
+        "Name": "Eve",
+        "Item": "Whore of Babylon",
+        "Inventory": [],
+        "MAX_HP": 100,
+        "CURRENT_HP": 100,
+        "ATK": 3.50,
+        "DMG_Mult": 1.0,
+        "Luck": 0,
+        "Deal_chance": 0,
+        "Respawn": 0
+    },
+    {
+        "Name": "Azazel",
+        "Item": "",
+        "Inventory": [],
+        "MAX_HP": 100,
+        "CURRENT_HP": 100,
+        "ATK": 3.50,
+        "DMG_Mult": 1.25,
+        "Luck": 0,
+        "Deal_chance": 0,
+        "Respawn": 0
+    },
+    {
+        "Name": "Judas",
+        "Item": "Book of Belial",
+        "Inventory": [],
+        "MAX_HP": 33,
+        "CURRENT_HP": 33,
+        "ATK": 4.0,
+        "DMG_Mult": 1.0,
+        "Luck": 0,
+        "Deal_chance": 17,
+        "Respawn": 0
+    },
+    {
+        "Name": "Guppy",
+        "Item": "Guppy's head",
+        "Inventory": [],
+        "MAX_HP": 100,
+        "CURRENT_HP": 100,
+        "ATK": 3.50,
+        "DMG_Mult": 1.25,
+        "Luck": 0,
+        "Deal_chance": 0,
+        "Respawn": 9
+    },
+    {
+        "Name": "Lost",
+        "Item": "Holy Mantle",
+        "Inventory": [],
+        "MAX_HP": 1,
+        "CURRENT_HP": 1,
+        "ATK": 3.50,
+        "DMG_Mult": 1.0,
+        "Luck": 5,
+        "Deal_chance": 0,
+        "Respawn": 0
+    }
+]

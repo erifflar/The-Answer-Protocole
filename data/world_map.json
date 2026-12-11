@@ -1,0 +1,575 @@
+{
+    "world": [
+        {
+            "name": "Basement Entrance",
+            "NPC": [
+                {
+                    "name": "Dummy",
+                    "hp": 1000,
+                    "ennemy": true,
+                    "talk": ". . . *Un mannequin tout dechire*",
+                    "attack": 0
+                }
+            ],
+            "item": [
+                "<3", "coin"
+            ],
+            "North": "Dusty Corridor",
+            "South": "",
+            "East": "",
+            "West": "Crumbling Hallway",
+            "Type": "Spawn_room"
+        },
+        {
+            "name": "Dusty Corridor",
+            "NPC": [],
+            "item": [
+                "The Book Of Belial"
+            ],
+            "North": "Cracked Cellar",
+            "South": "Basement Entrance",
+            "East": "Splintered Doorway",
+            "West": "",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Cracked Cellar",
+            "NPC": [
+                {
+                    "name": "Fly Swarm",
+                    "talk": "*Un essaim de mouches bourdonne agressivement*",
+                    "hp": 8,
+                    "ennemy": true,
+                    "attack": 2
+                }
+            ],
+            "item": ["Kamikaze!"],
+            "North": "Maggot Den",
+            "South": "Dusty Corridor",
+            "East": "",
+            "West": "Hollow Nook",
+            "Type": ""
+        },
+        {
+            "name": "Maggot Den",
+            "NPC": [
+                {
+                    "name": "Gaper",
+                    "talk": "*Une creature difforme titube en saignant*",
+                    "hp": 12,
+                    "ennemy": true,
+                    "attack": 3
+                }
+            ],
+            "item": [
+                "Charm Of The Vampire"
+            ],
+            "North": "Bone Pile Room",
+            "South": "Cracked Cellar",
+            "East": "",
+            "West": "",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Bone Pile Room",
+            "NPC": [
+                {
+                    "name": "Pooter",
+                    "talk": "*Une mouche geante crache un projectile*",
+                    "hp": 10,
+                    "ennemy": true,
+                    "attack": 1
+                },
+                {
+                    "name": "Guppy",
+                    "talk": ". . . . *Votre chat, du moins les restes, la tete manque.*",
+                    "hp": 1,
+                    "ennemy": false,
+                    "quest": "Matricide",
+                    "room": "Bone Pile Room"
+                }
+            ],
+            "item": ["Dessert", "key"],
+            "North": "",
+            "South": "Maggot Den",
+            "East": "",
+            "West": "",
+            "Type": "Treasure_room"
+        },
+        {
+            "name": "Fly Infested Nook",
+            "NPC": [
+                {
+                    "name": "Horf",
+                    "talk": "*Un zombie regurgite un liquide nauseabond*",
+                    "hp": 15,
+                    "ennemy": true,
+                    "attack": 4
+                }
+            ],
+            "item": [],
+            "North": "",
+            "South": "Blood Stained Landing",
+            "East": "",
+            "West": "",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Chalk Circle Room",
+            "NPC": [],
+            "item": [],
+            "North": "",
+            "South": "Fungal Grotto",
+            "East": "Trapdoor Hollow",
+            "West": "",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Trapdoor Hollow",
+            "NPC": [],
+            "item": [],
+            "North": "",
+            "South": "Silent Confessional",
+            "East": "",
+            "West": "Chalk Circle Room",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Rotten Larder",
+            "NPC": [],
+            "item": [],
+            "North": "Withered Chapel",
+            "South": "Sealed Cistern",
+            "East": "",
+            "West": "",
+            "Type": "Item_room"
+        },
+        {
+            "name": "Withered Chapel",
+            "NPC": [
+                {
+                    "name": "Larry Jr.",
+                    "talk": "*Un ver segmente rampe vers vous en sifflant*",
+                    "hp": 60,
+                    "ennemy": true,
+                    "attack": 20
+                }
+            ],
+            "item": [],
+            "North": "Shop",
+            "South": "Rotten Larder",
+            "East": "Faded Nursery",
+            "West": "",
+            "Type": "Boss_room"
+        },
+        {
+            "name": "Shop",
+            "NPC": [
+                {
+                    "name": "Shop Keeper",
+                    "hp": 1,
+                    "ennemy": false,
+                    "talk": ". . . *Un corps pendu et desséché vous observe*",
+                    "attack": 0
+                }
+            ],
+            "item": [
+                "Map", "?Pill?", "Growth Hormones", "key"
+            ],
+            "North": "",
+            "South": "Withered Chapel",
+            "East": "",
+            "West": "",
+            "Type": "Shop_room"
+        },
+        {
+            "name": "Ash Covered Vestibule",
+            "NPC": [],
+            "item": [],
+            "North": "Mom's Bedroom",
+            "South": "Thorned Passage",
+            "East": "",
+            "West": "",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Crumbling Hallway",
+            "NPC": [
+                {
+                    "name": "Boil",
+                    "talk": "*Une masse gonflee palpite dangereusement*",
+                    "hp": 14,
+                    "ennemy": true,
+                    "attack": 5
+                }
+            ],
+            "item": [],
+            "North": "",
+            "South": "",
+            "East": "Basement Entrance",
+            "West": "Moldy Storeroom",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Moldy Storeroom",
+            "NPC": [
+                {
+                    "name": "Spider",
+                    "talk": "*Une araignee noire se precipite vers vous*",
+                    "hp": 6,
+                    "ennemy": true,
+                    "attack": 3
+                }
+            ],
+            "item": ["coin"],
+            "North": "",
+            "South": "",
+            "East": "Crumbling Hallway",
+            "West": "Web Choked Passage",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Web Choked Passage",
+            "NPC": [],
+            "item": ["Deck of Cards"],
+            "North": "",
+            "South": "Flooded Tunnel",
+            "East": "Moldy Storeroom",
+            "West": "",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Sunken Pit",
+            "NPC": [
+                {
+                    "name": "Clotty",
+                    "talk": "*Un caillot de sang rebondit dans votre direction*",
+                    "hp": 9,
+                    "ennemy": true,
+                    "attack": 2
+                }
+            ],
+            "item": [],
+            "North": "",
+            "South": "Rusted Cage Room",
+            "East": "Flooded Tunnel",
+            "West": "",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Rusted Cage Room",
+            "NPC": [],
+            "item": [],
+            "North": "Sunken Pit",
+            "South": "Whispering Crawlspace",
+            "East": "Drowned Chamber",
+            "West": "",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Hollow Nook",
+            "NPC": [],
+            "item": [],
+            "North": "",
+            "South": "",
+            "East": "Cracked Cellar",
+            "West": "",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Flooded Tunnel",
+            "NPC": [
+                {
+                    "name": "Attack Fly",
+                    "talk": "*Une mouche rouge charge en piaille*",
+                    "hp": 5,
+                    "ennemy": true,
+                    "attack": 1
+                }
+            ],
+            "item": ["XI Strength"],
+            "North": "Web Choked Passage",
+            "South": "Drowned Chamber",
+            "East": "",
+            "West": "Sunken Pit",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Drowned Chamber",
+            "NPC": [
+                {
+                    "name": "Gemini",
+                    "talk": "*Deux jumeaux difformes grondent en choeur*",
+                    "hp": 75,
+                    "ennemy": true,
+                    "attack": 15
+                }
+            ],
+            "item": [],
+            "North": "Flooded Tunnel",
+            "South": "",
+            "East": "",
+            "West": "Rusted Cage Room",
+            "Type": "Boss_room"
+        },
+        {
+            "name": "Whispering Crawlspace",
+            "NPC": [],
+            "item": ["The Lovers"],
+            "North": "Rusted Cage Room",
+            "South": "Charred Alcove",
+            "East": "",
+            "West": "",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Charred Alcove",
+            "NPC": [],
+            "item": ["The Emperor"],
+            "North": "Whispering Crawlspace",
+            "South": "Ember Lit Cellar",
+            "East": "",
+            "West": "",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Ember Lit Cellar",
+            "NPC": [],
+            "item": [],
+            "North": "Charred Alcove",
+            "South": "",
+            "East": "Gnawed Bone Room",
+            "West": "",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Splintered Doorway",
+            "NPC": [
+                {
+                    "name": "Fly Swarm",
+                    "talk": "*Un essaim de mouches bourdonne agressivement*",
+                    "hp": 8,
+                    "ennemy": true,
+                    "attack": 4
+                }
+            ],
+            "item": [],
+            "North": "",
+            "South": "",
+            "East": "Blood Stained Landing",
+            "West": "Dusty Corridor",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Blood Stained Landing",
+            "NPC": [
+                {
+                    "name": "Gaper",
+                    "talk": "*Une creature difforme titube en saignant*",
+                    "hp": 12,
+                    "ennemy": true,
+                    "attack": 8
+                }
+            ],
+            "item": [
+                "Inner",
+                "Lucky Foot"
+            ],
+            "North": "Fly Infested Nook",
+            "South": "",
+            "East": "Forsaken Study",
+            "West": "Splintered Doorway",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Forsaken Study",
+            "NPC": [
+                {
+                    "name": "Wandering Soul",
+                    "talk": "... *Une silhouette translucide flotte, murmurant des souvenirs oublies*",
+                    "hp": 1,
+                    "ennemy": false
+                }
+            ],
+            "item": [],
+            "North": "",
+            "South": "",
+            "East": "Ryan's Pantry",
+            "West": "Blood Stained Landing",
+            "Type": "NPC_room"
+        },
+        {
+            "name": "Ryan's Pantry",
+            "NPC": [
+                {
+                    "name": "Ryan",
+                    "talk": "... *L'Homme vous tend une liste de course sur laquelle y est inscrit 4 cles*",
+                    "hp": 100,
+                    "ennemy": false,
+                    "room": "Ryan's Pantry",
+                    "attack": 10,
+                    "quest": "La rydelequest"
+                }
+            ],
+            "item": [
+                "key"
+            ],
+            "North": "",
+            "South": "",
+            "East": "",
+            "West": "Forsaken Study",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Gnawed Bone Room",
+            "NPC": [
+                {
+                    "name": "Pooter",
+                    "talk": "*Une mouche geante crache un projectile*",
+                    "hp": 10,
+                    "ennemy": true,
+                    "attack": 3
+                }
+            ],
+            "item": ["PHD"],
+            "North": "",
+            "South": "",
+            "East": "Fungal Grotto",
+            "West": "Ember Lit Cellar",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Fungal Grotto",
+            "NPC": [
+                {
+                    "name": "Horf",
+                    "talk": "*Un zombie regurgite un liquide nauseabond*",
+                    "hp": 15,
+                    "ennemy": true,
+                    "attack": 7
+                }
+            ],
+            "item": [],
+            "North": "Chalk Circle Room",
+            "South": "",
+            "East": "Silent Confessional",
+            "West": "Gnawed Bone Room",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Silent Confessional",
+            "NPC": [],
+            "item": [],
+            "North": "Trapdoor Hollow",
+            "South": "",
+            "East": "Locked Reliquary",
+            "West": "Fungal Grotto",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Locked Reliquary",
+            "NPC": [],
+            "item": [],
+            "North": "",
+            "South": "",
+            "East": "Tattered Curtain Room",
+            "West": "Silent Confessional",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Tattered Curtain Room",
+            "NPC": [
+                {
+                    "name": "Boil",
+                    "talk": "*Une masse gonflee palpite dangereusement*",
+                    "hp": 14,
+                    "ennemy": true,
+                    "attack": 6
+                }
+            ],
+            "item": [],
+            "North": "",
+            "South": "",
+            "East": "Sealed Cistern",
+            "West": "Locked Reliquary",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Sealed Cistern",
+            "NPC": [],
+            "item": [
+                "Book Of Revelations",
+                "D6"
+            ],
+            "North": "Rotten Larder",
+            "South": "",
+            "East": "Cobweb Antechamber",
+            "West": "Tattered Curtain Room",
+            "Type": "Item_room"
+        },
+        {
+            "name": "Cobweb Antechamber",
+            "NPC": [
+                {
+                    "name": "The Duke of Flies",
+                    "talk": "*Un nuage de mouches tourbillonne autour d'un cadavre couronne*",
+                    "hp": 90,
+                    "ennemy": true,
+                    "attack": 18
+                }
+            ],
+            "item": [],
+            "North": "",
+            "South": "",
+            "East": "Thorned Passage",
+            "West": "Sealed Cistern",
+            "Type": "Boss_room"
+        },
+        {
+            "name": "Thorned Passage",
+            "NPC": [
+                {
+                    "name": "Spider",
+                    "talk": "*Une araignee noire se precipite vers vous*",
+                    "hp": 6,
+                    "ennemy": true,
+                    "attack": 3
+                }
+            ],
+            "item": [],
+            "North": "Ash Covered Vestibule",
+            "South": "",
+            "East": "",
+            "West": "Cobweb Antechamber",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Faded Nursery",
+            "NPC": [],
+            "item": [],
+            "North": "",
+            "South": "",
+            "East": "Mom's Bedroom",
+            "West": "Withered Chapel",
+            "Type": "Standard_room"
+        },
+        {
+            "name": "Mom's Bedroom",
+            "NPC": [
+                {
+                    "name": "Mom",
+                    "talk": "*Des pas titanesques ebranlent la piece entiere*",
+                    "hp": 1300,
+                    "ennemy": true,
+                    "attack": 24
+                }
+            ],
+            "item": ["hearth", "hearth", "hearth", "key"],
+            "North": "",
+            "South": "Ash Covered Vestibule",
+            "East": "",
+            "West": "Faded Nursery",
+            "Type": "Boss_room"
+        }
+    ]
+}

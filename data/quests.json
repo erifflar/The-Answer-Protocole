@@ -1,0 +1,23 @@
+{
+    "quests": [
+        {
+            "name": "La rydelequest",
+            "type": "item",
+            "description": "Ramener 4 keys a Ryan",
+            "completed": false,
+            "reward": "Brimstone",
+            "amount_reward": 1,
+            "item_needed": "key",
+            "needed_amount": 4
+        },
+        {
+            "name": "Matricide",
+            "type": "ennemy",
+            "description": "Vous n'avez plus le choix, mere est allee trop loin.. Tuer la.",
+            "completed": false,
+            "reward": "coin",
+            "amount_reward": 99,
+            "ennemy": "Mom"
+        }
+    ]
+}
