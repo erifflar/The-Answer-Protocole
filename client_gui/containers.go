@@ -20,7 +20,10 @@ func fixedSize(size fyne.Size, content fyne.CanvasObject) fyne.CanvasObject {
 }
 
 func set_left_container() *fyne.Container {
-	return container.NewVBox()
+	// Sans layout : les cartes joueurs sont placées à la main dans
+	// refreshRoomPlayers, exactement sur les cases du fond. Un VBox
+	// écraserait ou étirerait les cartes selon le nombre de joueurs.
+	return container.NewWithoutLayout()
 }
 
 // INITIALISE L'ONGLET ACTION

@@ -105,13 +105,23 @@ func read_character_file(filepath string, start_zone string) (Players, error) {
 	return Players{Player: charac}, nil
 }
 
+// Dimensions d'une case joueur dessinée dans backgroundv4.png
+// (x : 16 -> 428, première case y : 53 -> 258, puis tous les 209 px).
+// La carte fait exactement la taille de la case, et son contenu garde
+// une marge de 10 px en haut et en bas pour ne pas toucher les bordures.
+const (
+	playerCardWidth  = 412
+	playerCardHeight = 205
+	playerCardPitch  = 209 // hauteur d'une case + 4 px entre deux cases
+)
+
 // CREATION D'UN OBJET PLAYER POUR CONTAINER
 func NewPlayerView(p *Player) *PlayerView {
 	portrait := canvas.NewImageFromFile(characterImages[p.Character])
 	portrait.FillMode = canvas.ImageFillContain
 	portrait.ScaleMode = canvas.ImageScaleSmooth
-	portrait.SetMinSize(fyne.NewSize(247, 208))
-	portraitBox := container.NewGridWrap(fyne.NewSize(247, 208), portrait)
+	portrait.SetMinSize(fyne.NewSize(220, 185))
+	portraitBox := container.NewGridWrap(fyne.NewSize(220, 185), portrait)
 
 	pv := &PlayerView{
 		Player:   p,
@@ -125,9 +135,12 @@ func NewPlayerView(p *Player) *PlayerView {
 	}
 
 	infoColumn := container.NewVBox(pv.Name, pv.HP, pv.ATK, pv.Coin, pv.Bomb)
-	infoBox := container.NewGridWrap(fyne.NewSize(150, 208), infoColumn)
+	infoBox := container.NewGridWrap(fyne.NewSize(182, 185), infoColumn)
 	row := container.NewHBox(portraitBox, infoBox)
-	pv.Container = row
+	// Centre le contenu (185 px de haut) dans la case (205 px) :
+	// la pièce et le texte "Bombs" restent à l'intérieur des bordures.
+	centered := container.NewCenter(row)
+	pv.Container = container.NewGridWrap(fyne.NewSize(playerCardWidth, playerCardHeight), centered)
 	pv.Refresh()
 	return pv
 }
@@ -223,7 +236,8 @@ func startGame(w fyne.Window, username string, character string) {
 	rightColumn := set_right_container(views, chatTab, groupTab)
 
 	// Tailles fixes des blocs
-	leftW, leftH := float32(437), float32(870)
+	// Colonne joueurs : 4 cases de 205 px espacées de 4 px (voir backgroundv4.png)
+	leftW, leftH := float32(playerCardWidth), float32(4*playerCardHeight+3*4)
 	centerW, centerH := float32(557), float32(900)
 	rightW, rightH := float32(554), float32(963)
 
@@ -245,8 +259,9 @@ func startGame(w fyne.Window, username string, character string) {
 	centerBlock := fixedSize(fyne.NewSize(centerW, centerH), minimapContainer)
 	rightBlock := fixedSize(fyne.NewSize(rightW, rightH), rightColumn)
 
-	left_xoffset := float32(-10)
-	left_yoffset := float32(73)
+	// Aligné sur la première case dessinée dans le fond (x=16, y=53)
+	left_xoffset := float32(16)
+	left_yoffset := float32(53)
 	leftBlock.Resize(fyne.NewSize(leftW, leftH))
 	leftBlock.Move(fyne.NewPos(left_xoffset, left_yoffset))
 
