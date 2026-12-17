@@ -64,9 +64,20 @@ func refreshRoomPlayers(leftContainer *fyne.Container, infos []playerInfo) {
 		playerCardsTop+4*playerCardHeight+3*playerCardGap+playerCardsTop))
 	columnBg.Move(fyne.NewPos(0, 0))
 	leftContainer.Add(columnBg)
-	// Cartes espacées de playerCardGap, pièce centrée dans chaque carte.
-	for i, info := range infos {
-		card := buildPlayerCard(info)
+	// Toujours 4 cases, espacées de playerCardGap : une carte par joueur
+	// présent, pièce centrée dans sa case de la même façon quel que soit
+	// le nombre de joueurs, et une case vide pour chaque emplacement libre.
+	for i := 0; i < 4; i++ {
+		var card fyne.CanvasObject
+		if i < len(infos) {
+			card = buildPlayerCard(infos[i])
+		} else {
+			empty := canvas.NewRectangle(color.Black)
+			empty.StrokeColor = color.White
+			empty.StrokeWidth = 2
+			empty.CornerRadius = 6
+			card = empty
+		}
 		card.Resize(fyne.NewSize(playerCardWidth, playerCardHeight))
 		card.Move(fyne.NewPos(0, float32(playerCardsTop+i*playerCardPitch)))
 		leftContainer.Add(card)
