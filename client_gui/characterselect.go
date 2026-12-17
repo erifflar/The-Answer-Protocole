@@ -16,18 +16,18 @@ type characterOption struct {
 }
 
 var characterOptions = []characterOption{
-	{Name: "Isaac", Image: "client_gui/assets/Isaac.png"},
-	{Name: "Eve", Image: "client_gui/assets/Eve.png"},
-	{Name: "Judas", Image: "client_gui/assets/Judas.png"},
-	{Name: "Guppy", Image: "client_gui/assets/Guppy.png"},
-	{Name: "Azazel", Image: "client_gui/assets/Azazel.png"},
-	{Name: "Lost", Image: "client_gui/assets/Lost.png"},
+	{Name: "PionBlanc", Image: "client_gui/assets/portraits/PionBlanc.png"},
+	{Name: "DameBlanche", Image: "client_gui/assets/portraits/DameBlanche.png"},
+	{Name: "RoiNoir", Image: "client_gui/assets/portraits/RoiNoir.png"},
+	{Name: "FouBlanc", Image: "client_gui/assets/portraits/FouBlanc.png"},
+	{Name: "CavalierNoir", Image: "client_gui/assets/portraits/CavalierNoir.png"},
+	{Name: "TourNoire", Image: "client_gui/assets/portraits/TourNoire.png"},
 }
 
 func buildCharacterSelectScreen(username string, characterListJSON string, onChoose func(character string)) fyne.CanvasObject {
 	var names []string
 	if err := json.Unmarshal([]byte(characterListJSON), &names); err != nil {
-		names = []string{"Isaac"}
+		names = []string{"PionBlanc"}
 	}
 
 	title := canvas.NewText("Choisis ton personnage, "+username, theme.Color(theme.ColorNameForeground))
@@ -36,7 +36,7 @@ func buildCharacterSelectScreen(username string, characterListJSON string, onCho
 	title.TextStyle = fyne.TextStyle{Bold: true}
 
 	imageFor := func(name string) string {
-		return "client_gui/assets/" + name + ".png"
+		return "client_gui/assets/portraits/" + name + ".png"
 	}
 
 	var cards []fyne.CanvasObject

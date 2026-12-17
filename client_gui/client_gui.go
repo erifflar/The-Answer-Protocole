@@ -109,8 +109,9 @@ func read_character_file(filepath string, start_zone string) (Players, error) {
 func NewPlayerView(p *Player) *PlayerView {
 	portrait := canvas.NewImageFromFile(characterImages[p.Character])
 	portrait.FillMode = canvas.ImageFillContain
-	portrait.ScaleMode = canvas.ImageScalePixels
+	portrait.ScaleMode = canvas.ImageScaleSmooth
 	portrait.SetMinSize(fyne.NewSize(247, 208))
+	portraitBox := container.NewGridWrap(fyne.NewSize(247, 208), portrait)
 
 	pv := &PlayerView{
 		Player:   p,
@@ -124,8 +125,9 @@ func NewPlayerView(p *Player) *PlayerView {
 	}
 
 	infoColumn := container.NewVBox(pv.Name, pv.HP, pv.ATK, pv.Coin, pv.Bomb)
-	row := container.NewHBox(pv.Portrait, infoColumn)
-	pv.Container = container.NewCenter(row)
+	infoBox := container.NewGridWrap(fyne.NewSize(150, 208), infoColumn)
+	row := container.NewHBox(portraitBox, infoBox)
+	pv.Container = row
 	pv.Refresh()
 	return pv
 }
@@ -142,7 +144,6 @@ func (pv *PlayerView) Refresh() {
 	pv.ATK.SetText(fmt.Sprintf("ATK : %.1f", p.ATK))
 	pv.Coin.SetText(fmt.Sprintf("Coins : %d", p.COIN))
 	pv.Bomb.SetText(fmt.Sprintf("Bombs : %d", p.BOMB))
-	pv.Key.SetText(fmt.Sprintf("Keys : %d", p.KEY))
 }
 
 func findPlayerTemplate(name string) Player {
@@ -158,7 +159,7 @@ func findPlayerTemplate(name string) Player {
 func main() {
 	a := app.NewWithID("gleubeuskeufeu")
 	a.Settings().SetTheme(&tapTheme{})
-	w := a.NewWindow("The TCP of Isaac")
+	w := a.NewWindow("Échec & Damnation")
 	w.Resize(fyne.NewSize(1600, 900))
 	w.SetFixedSize(true)
 

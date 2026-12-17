@@ -9,12 +9,12 @@ import (
 )
 
 var characterImages = map[string]string{
-	"Isaac":  "client_gui/assets/Isaac.png",
-	"Eve":    "client_gui/assets/Eve.png",
-	"Judas":  "client_gui/assets/Judas.png",
-	"Guppy":  "client_gui/assets/Guppy.png",
-	"Azazel": "client_gui/assets/Azazel.png",
-	"Lost":   "client_gui/assets/Lost.png",
+	"PionBlanc":    "client_gui/assets/portraits/PionBlanc.png",
+	"DameBlanche":  "client_gui/assets/portraits/DameBlanche.png",
+	"RoiNoir":      "client_gui/assets/portraits/RoiNoir.png",
+	"FouBlanc":     "client_gui/assets/portraits/FouBlanc.png",
+	"CavalierNoir": "client_gui/assets/portraits/CavalierNoir.png",
+	"TourNoire":    "client_gui/assets/portraits/TourNoire.png",
 }
 
 type whoPlayerInfo struct {
@@ -56,7 +56,7 @@ func refreshRoomPlayers(leftContainer *fyne.Container, infos []playerInfo) {
 	}
 
 	leftContainer.RemoveAll()
-	gap := float32(15)
+	gap := float32(60)
 	for i, info := range infos {
 		leftContainer.Add(buildPlayerCard(info))
 		if i < len(infos)-1 {

@@ -15,26 +15,30 @@ type tappableImage struct {
 	widget.BaseWidget
 	image  *canvas.Image
 	border *canvas.Rectangle
+	size   fyne.Size
 	onTap  func()
 }
 
 func newTappableImage(path string, size fyne.Size, onTap func()) *tappableImage {
 	img := canvas.NewImageFromFile(path)
 	img.FillMode = canvas.ImageFillContain
-	img.ScaleMode = canvas.ImageScalePixels
+	img.ScaleMode = canvas.ImageScaleSmooth
 	img.SetMinSize(size)
 
 	border := canvas.NewRectangle(color.Transparent)
 	border.StrokeColor = color.Transparent
 	border.StrokeWidth = 3
 
-	t := &tappableImage{image: img, border: border, onTap: onTap}
+	t := &tappableImage{image: img, border: border, size: size, onTap: onTap}
 	t.ExtendBaseWidget(t)
 	return t
 }
 
 func (t *tappableImage) CreateRenderer() fyne.WidgetRenderer {
-	content := container.NewStack(t.image, t.border)
+	content := container.NewStack(
+		container.NewGridWrap(t.size, t.image),
+		t.border,
+	)
 	return widget.NewSimpleRenderer(content)
 }
 
