@@ -2,8 +2,10 @@ package main
 
 import (
 	"encoding/json"
+	"image/color"
 
 	"fyne.io/fyne/v2"
+	"fyne.io/fyne/v2/canvas"
 )
 
 var characterImages = map[string]string{
@@ -54,13 +56,19 @@ func refreshRoomPlayers(leftContainer *fyne.Container, infos []playerInfo) {
 	}
 
 	leftContainer.RemoveAll()
-	// Une carte par case du fond : 205 px de haut, 4 px entre deux cases.
-	// (Avant : cartes de 208 px + 60 px d'écart, soit 1012 px à caser
-	// dans 870 px, d'où les pièces qui dépassaient des cases.)
+	// Fond noir de toute la colonne : il masque les anciennes cases
+	// dessinées dans backgroundv4.png, dont l'espacement (4 px) ne
+	// correspond plus à celui des cartes (playerCardGap).
+	columnBg := canvas.NewRectangle(color.Black)
+	columnBg.Resize(fyne.NewSize(playerCardWidth,
+		playerCardsTop+4*playerCardHeight+3*playerCardGap+playerCardsTop))
+	columnBg.Move(fyne.NewPos(0, 0))
+	leftContainer.Add(columnBg)
+	// Cartes espacées de playerCardGap, pièce centrée dans chaque carte.
 	for i, info := range infos {
 		card := buildPlayerCard(info)
 		card.Resize(fyne.NewSize(playerCardWidth, playerCardHeight))
-		card.Move(fyne.NewPos(0, float32(i*playerCardPitch)))
+		card.Move(fyne.NewPos(0, float32(playerCardsTop+i*playerCardPitch)))
 		leftContainer.Add(card)
 	}
 	leftContainer.Refresh()
