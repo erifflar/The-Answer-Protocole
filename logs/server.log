@@ -1633,3 +1633,26 @@
 {"time":"2026-12-17T12:58:56.22120374Z","level":"INFO","event":"command_received","details":{"args":[],"command":"QUIT","from":"[::1]:41718","player":"dadsa"}}
 {"time":"2026-12-17T12:58:56.221253234Z","level":"INFO","event":"player_quit","details":{"from":"[::1]:41718"}}
 {"time":"2026-12-17T12:58:56.221275155Z","level":"INFO","event":"response_sent","details":{"from":"[::1]:41718","player":"dadsa","response":"OK bye"}}
+{"time":"2026-12-17T15:36:22.176811314Z","level":"ERROR","event":"listener_failed","details":{"error":"listen tcp :9090: bind: address already in use"}}
+{"time":"2026-12-17T15:37:57.410654943Z","level":"INFO","event":"client_connected","details":{"remote_addr":"[::1]:36348"}}
+{"time":"2026-12-17T15:37:57.413035761Z","level":"INFO","event":"command_received","details":{"args":["qwe"],"command":"CONNECT","from":"[::1]:36348","player":"unknown"}}
+{"time":"2026-12-17T15:37:57.413115162Z","level":"INFO","event":"player_connected","details":{"from":"[::1]:36348","username":"qwe"}}
+{"time":"2026-12-17T15:37:57.413129549Z","level":"INFO","event":"response_sent","details":{"from":"[::1]:36348","player":"unknown","response":"OK connected\n[\"PionBlanc\",\"DameBlanche\",\"RoiNoir\",\"FouBlanc\",\"CavalierNoir\",\"TourNoire\"]"}}
+{"time":"2026-12-17T15:37:58.139018543Z","level":"INFO","event":"command_received","details":{"args":["DameBlanche"],"command":"CHOOSE","from":"[::1]:36348","player":"qwe"}}
+{"time":"2026-12-17T15:37:58.139169471Z","level":"INFO","event":"character_chosen","details":{"character":"DameBlanche","from":"[::1]:36348","username":"qwe"}}
+{"time":"2026-12-17T15:37:58.139242578Z","level":"INFO","event":"response_sent","details":{"from":"[::1]:36348","player":"qwe","response":"OK character=DameBlanche"}}
+{"time":"2026-12-17T15:37:58.140039351Z","level":"INFO","event":"command_received","details":{"args":[],"command":"LOOK","from":"[::1]:36348","player":"qwe"}}
+{"time":"2026-12-17T15:37:58.140177486Z","level":"INFO","event":"response_sent","details":{"from":"[::1]:36348","player":"qwe","response":"OK {\"room\":{\"id\":\"room.basement_entrance\",\"name\":\"Basement Entrance\",\"description\":\"\",\"exits\":{\"north\":\"Dusty Corridor\",\"west\":\"Crumbling Hallway\"}},\"players\":[{\"name\":\"qwe\",\"character\":\"DameBlanche\",\"HP\":180,\"ATK\":6,\"COIN\":0,\"BOMB\":0,\"KEY\":0}],\"items\":[{\"id\":\"item.3\",\"name\":\"\\u003c3\"},{\"id\":\"item.coin\",\"name\":\"coin\"}],\"npcs\":[{\"name\":\"Dummy\",\"talk\":\". . . *Un mannequin tout dechire*\",\"hp\":1000,\"ennemy\":true,\"room\":\"\",\"attack\":0,\"quest\":\"\"}]}"}}
+{"time":"2026-12-17T15:38:09.145915388Z","level":"INFO","event":"client_connected","details":{"remote_addr":"[::1]:56188"}}
+{"time":"2026-12-17T15:38:09.146198241Z","level":"INFO","event":"command_received","details":{"args":["bfd"],"command":"CONNECT","from":"[::1]:56188","player":"unknown"}}
+{"time":"2026-12-17T15:38:09.1462282Z","level":"INFO","event":"player_connected","details":{"from":"[::1]:56188","username":"bfd"}}
+{"time":"2026-12-17T15:38:09.146240775Z","level":"INFO","event":"response_sent","details":{"from":"[::1]:56188","player":"unknown","response":"OK connected\n[\"PionBlanc\",\"DameBlanche\",\"RoiNoir\",\"FouBlanc\",\"CavalierNoir\",\"TourNoire\"]"}}
+{"time":"2026-12-17T15:38:09.94445547Z","level":"INFO","event":"command_received","details":{"args":["RoiNoir"],"command":"CHOOSE","from":"[::1]:56188","player":"bfd"}}
+{"time":"2026-12-17T15:38:09.944561254Z","level":"INFO","event":"character_chosen","details":{"character":"RoiNoir","from":"[::1]:56188","username":"bfd"}}
+{"time":"2026-12-17T15:38:09.944592737Z","level":"INFO","event":"response_sent","details":{"from":"[::1]:56188","player":"bfd","response":"OK character=RoiNoir"}}
+{"time":"2026-12-17T15:38:09.945669822Z","level":"INFO","event":"command_received","details":{"args":[],"command":"LOOK","from":"[::1]:56188","player":"bfd"}}
+{"time":"2026-12-17T15:38:09.945747895Z","level":"INFO","event":"response_sent","details":{"from":"[::1]:56188","player":"bfd","response":"OK {\"room\":{\"id\":\"room.basement_entrance\",\"name\":\"Basement Entrance\",\"description\":\"\",\"exits\":{\"north\":\"Dusty Corridor\",\"west\":\"Crumbling Hallway\"}},\"players\":[{\"name\":\"qwe\",\"character\":\"DameBlanche\",\"HP\":180,\"ATK\":6,\"COIN\":0,\"BOMB\":0,\"KEY\":0},{\"name\":\"bfd\",\"character\":\"RoiNoir\",\"HP\":100,\"ATK\":4,\"COIN\":0,\"BOMB\":0,\"KEY\":0}],\"items\":[{\"id\":\"item.3\",\"name\":\"\\u003c3\"},{\"id\":\"item.coin\",\"name\":\"coin\"}],\"npcs\":[{\"name\":\"Dummy\",\"talk\":\". . . *Un mannequin tout dechire*\",\"hp\":1000,\"ennemy\":true,\"room\":\"\",\"attack\":0,\"quest\":\"\"}]}"}}
+{"time":"2026-12-17T15:39:17.68652871Z","level":"INFO","event":"client_disconnected","details":{"from":"[::1]:56188"}}
+{"time":"2026-12-17T15:39:17.687261203Z","level":"INFO","event":"command_received","details":{"args":[],"command":"QUIT","from":"[::1]:56188","player":"bfd"}}
+{"time":"2026-12-17T15:39:17.687787924Z","level":"INFO","event":"player_quit","details":{"from":"[::1]:56188"}}
+{"time":"2026-12-17T15:39:17.687800004Z","level":"INFO","event":"response_sent","details":{"from":"[::1]:56188","player":"bfd","response":"OK bye"}}
