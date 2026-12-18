@@ -17,7 +17,9 @@ func buildChatTab() *fyne.Container {
 	scroll := container.NewVScroll(chatLog)
 
 	input := widget.NewEntry()
-	input.SetPlaceHolder("Message... (ex: /room hello, /group hey, sinon global)")
+	// Placeholder court : trop long, il poussait le bouton Envoyer
+	// hors de la case Command.
+	input.SetPlaceHolder("Message... (/room, /group)")
 
 	send := func() {
 		text := strings.TrimSpace(input.Text)
@@ -42,8 +44,10 @@ func buildChatTab() *fyne.Container {
 
 	input.OnSubmitted = func(string) { send() }
 	sendBtn := widget.NewButton("Envoyer", send)
+	// Bouton à largeur fixe, le champ message prend le reste de la case.
+	sendBox := container.NewGridWrap(fyne.NewSize(100, 40), sendBtn)
 
-	return container.NewBorder(nil, container.NewBorder(nil, nil, nil, sendBtn, input), nil, nil, scroll)
+	return container.NewBorder(nil, container.NewBorder(nil, nil, nil, sendBox, input), nil, nil, scroll)
 }
 
 func appendChat(line string) {

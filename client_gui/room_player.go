@@ -59,10 +59,11 @@ func refreshRoomPlayers(leftContainer *fyne.Container, infos []playerInfo) {
 	// Fond noir de toute la colonne : il masque les anciennes cases
 	// dessinées dans backgroundv4.png, dont l'espacement (4 px) ne
 	// correspond plus à celui des cartes (playerCardGap).
+	// Il couvre toute la bande de gauche jusqu'en bas de la fenêtre,
+	// pour qu'aucun morceau d'ancienne case ne dépasse sous la 4e carte.
 	columnBg := canvas.NewRectangle(color.Black)
-	columnBg.Resize(fyne.NewSize(playerCardWidth,
-		playerCardsTop+4*playerCardHeight+3*playerCardGap+playerCardsTop))
-	columnBg.Move(fyne.NewPos(0, 0))
+	columnBg.Resize(fyne.NewSize(444, 900))
+	columnBg.Move(fyne.NewPos(-16, 0))
 	leftContainer.Add(columnBg)
 	// Toujours 4 cases, espacées de playerCardGap : une carte par joueur
 	// présent, pièce centrée dans sa case de la même façon quel que soit

@@ -108,15 +108,17 @@ func read_character_file(filepath string, start_zone string) (Players, error) {
 
 // Dimensions des cartes joueurs. La bordure de chaque carte est dessinée
 // par le code (voir NewPlayerView), donc l'espacement entre cartes ne
-// dépend plus des cases dessinées dans backgroundv4.png : 16 px entre
-// deux cartes, et le contenu garde une marge de 10 px en haut et en bas
-// pour ne pas toucher les bordures.
+// dépend plus des cases dessinées dans backgroundv4.png. Les 4 cartes
+// remplissent la hauteur de la fenêtre (première à y=53, dernière qui
+// se termine à y=881), avec 12 px entre deux cartes, et le contenu
+// garde une marge de 10 px en haut et en bas pour ne pas toucher les
+// bordures.
 const (
 	playerCardWidth  = 412
-	playerCardHeight = 192
-	playerCardGap    = 16 // espace entre deux cartes
+	playerCardHeight = 198
+	playerCardGap    = 12 // espace entre deux cartes
 	playerCardPitch  = playerCardHeight + playerCardGap
-	playerCardsTop   = 12 // marge au-dessus de la première carte
+	playerCardsTop   = 8 // marge au-dessus de la première carte
 )
 
 // CREATION D'UN OBJET PLAYER POUR CONTAINER
@@ -126,8 +128,8 @@ func NewPlayerView(p *Player) *PlayerView {
 	portrait.ScaleMode = canvas.ImageScaleSmooth
 	// Zone de la pièce : moitié gauche de la carte, image centrée dedans
 	// (ImageFillContain centre l'image dans cette zone).
-	portrait.SetMinSize(fyne.NewSize(214, 172))
-	portraitBox := container.NewGridWrap(fyne.NewSize(214, 172), portrait)
+	portrait.SetMinSize(fyne.NewSize(214, 178))
+	portraitBox := container.NewGridWrap(fyne.NewSize(214, 178), portrait)
 
 	pv := &PlayerView{
 		Player:   p,
@@ -140,11 +142,13 @@ func NewPlayerView(p *Player) *PlayerView {
 		Key:      widget.NewLabel(""),
 	}
 
-	infoColumn := container.NewVBox(pv.Name, pv.HP, pv.ATK, pv.Coin, pv.Bomb)
-	infoBox := container.NewGridWrap(fyne.NewSize(182, 172), infoColumn)
+	// Sans Bombs : les 4 lignes restantes se répartissent sur toute la
+	// hauteur et restent centrées dans la case.
+	infoColumn := container.NewVBox(pv.Name, pv.HP, pv.ATK, pv.Coin)
+	infoBox := container.NewGridWrap(fyne.NewSize(182, 178), infoColumn)
 	row := container.NewHBox(portraitBox, infoBox)
-	// Centre le contenu (172 px de haut) dans la carte (192 px) :
-	// la pièce et le texte "Bombs" restent à l'intérieur des bordures.
+	// Centre le contenu (178 px de haut) dans la carte (198 px) :
+	// la pièce et le texte restent à l'intérieur des bordures.
 	centered := container.NewCenter(row)
 	// Bordure de la carte dessinée par le code, par-dessus les anciennes
 	// cases du fond : c'est elle qui suit l'espacement entre cartes.
@@ -255,7 +259,10 @@ func startGame(w fyne.Window, username string, character string) {
 	leftW := float32(playerCardWidth)
 	leftH := float32(playerCardsTop + 4*playerCardHeight + 3*playerCardGap + playerCardsTop)
 	centerW, centerH := float32(557), float32(900)
-	rightW, rightH := float32(554), float32(963)
+	// Colonne de droite : de y=23 à y=885, comme les cases du fond.
+	// (963 la faisait dépasser de la fenêtre de 900 px : le champ
+	// message et le bouton QUIT sortaient de leurs cases.)
+	rightW, rightH := float32(554), float32(862)
 
 	mapContentHolder = container.NewStack()
 	mapDraggableWidget = newDraggable(mapContentHolder, fyne.NewSize(centerW, centerH))
@@ -276,7 +283,7 @@ func startGame(w fyne.Window, username string, character string) {
 	rightBlock := fixedSize(fyne.NewSize(rightW, rightH), rightColumn)
 
 	// Colonne joueurs : x aligné sur les anciennes cases du fond,
-	// y juste sous le titre "Player" (première carte à y=57)
+	// y juste sous le titre "Player" (première carte à y=53)
 	left_xoffset := float32(16)
 	left_yoffset := float32(45)
 	leftBlock.Resize(fyne.NewSize(leftW, leftH))
